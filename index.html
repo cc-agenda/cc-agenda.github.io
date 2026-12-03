@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Agenda de shows 4 y 5 de diciembre</title>
+<style>
+:root{--bg:#F1F2F6;--card:#fff;--ink:#1d1b18;--sub:#6b665c;--mut:#8a8478;--line:#e6dfd2;--hd:#1f2a44;--chip:#eef1f8;--chipt:#1f2a44;--warn:#fdecea;--warnt:#a3271d}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#141518;--card:#1f2024;--ink:#f0efec;--sub:#b5b1a8;--mut:#8a8478;--line:#2e2f33;--hd:#1b2540;--chip:#2a3045;--chipt:#dfe5f5;--warn:#3a1f1d;--warnt:#f2a49b;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#141518;--card:#1f2024;--ink:#f0efec;--sub:#b5b1a8;--mut:#8a8478;--line:#2e2f33;--hd:#1b2540;--chip:#2a3045;--chipt:#dfe5f5;--warn:#3a1f1d;--warnt:#f2a49b;color-scheme:dark}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+body{background:var(--bg);color:var(--ink);font-family:-apple-system,'Segoe UI',Roboto,system-ui,sans-serif;max-width:620px;margin:0 auto;padding-bottom:40px}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+.hd{background:var(--hd);color:#fff;margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 22px);padding-bottom:16px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.hd small{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#b9c3dc}
+.hd h1{font-size:25px;line-height:1.15;margin-top:3px}
+.hd p{font-size:13px;color:#d6dcea;margin-top:6px;line-height:1.4}
+.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);padding-block:10px 8px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));border-bottom:1px solid var(--line)}
+.tabs{display:flex;gap:6px}
+.tabs button{flex:1;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-size:14px;font-weight:600;padding:9px 4px;border-radius:10px;cursor:pointer}
+.tabs button.on{background:var(--hd);color:#fff;border-color:var(--hd)}
+select{width:100%;margin-top:8px;font:inherit;font-size:14px;padding:9px 10px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+.wrap{padding-block:6px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.sec{font-size:11.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;margin:16px 4px 8px;display:flex;gap:8px;align-items:center}
+.sec:after{content:"";flex:1;height:1px;background:var(--line)}
+.ev{display:flex;background:var(--card);border:1px solid var(--line);border-radius:14px;margin-bottom:8px;cursor:pointer;overflow:hidden;width:100%;text-align:left;font:inherit;color:inherit}
+.ev:active{transform:scale(.99)}
+.tm{width:102px;flex:none;padding:10px 9px;border-right:1px solid var(--line)}
+.tm b{display:block;font-size:16px;white-space:nowrap;line-height:1.1}
+.tm span{display:block;font-size:12px;color:var(--sub);margin-top:4px}
+.bd{padding:10px 11px;flex:1;min-width:0}
+.pl{font-size:15.5px;font-weight:700;line-height:1.2}
+.sh{font-size:13px;color:var(--sub);margin-top:1px}
+.pp{font-size:12.5px;color:var(--sub);margin-top:6px;line-height:1.35}
+.tg{display:inline-block;font-size:11px;font-weight:700;padding:2px 8px;border-radius:20px;margin-top:6px}
+.w{display:inline-block;font-size:11px;font-weight:700;padding:2px 8px;border-radius:20px;margin:6px 0 0 4px;background:var(--warn);color:var(--warnt)}
+.na{color:var(--warnt);font-weight:600}
+.empty{color:var(--sub);font-size:14px;padding:20px 6px;text-align:center}
+.box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin:10px 0}
+.box h3{font-size:14.5px;margin-bottom:6px}
+.box li{font-size:13.5px;line-height:1.45;margin:0 0 6px 18px}
+.sheet-bg{position:fixed;inset:0;background:rgba(0,0,0,.45);display:none;z-index:20;align-items:flex-end;justify-content:center}
+.sheet-bg.on{display:flex}
+.sheet{background:var(--card);width:100%;max-width:620px;border-radius:18px 18px 0 0;padding-top:8px;padding-bottom:calc(22px + env(safe-area-inset-bottom,0px));padding-left:max(18px,env(safe-area-inset-left,0px));padding-right:max(18px,env(safe-area-inset-right,0px));max-height:86vh;overflow:auto;animation:up .18s ease-out}
+@keyframes up{from{transform:translateY(40px);opacity:.4}to{transform:none;opacity:1}}
+.grab{width:40px;height:4px;border-radius:4px;background:var(--line);margin:4px auto 12px}
+.sheet h2{font-size:21px;line-height:1.2}
+.sheet .s2{color:var(--sub);font-size:14px;margin-top:2px}
+.times{display:flex;gap:8px;margin:14px 0}
+.times div{flex:1;background:var(--bg);border-radius:10px;padding:8px 10px}
+.times small{display:block;font-size:10.5px;text-transform:uppercase;letter-spacing:.06em;color:var(--mut)}
+.times b{font-size:15px}
+.lbl{font-size:11px;text-transform:uppercase;letter-spacing:.07em;color:var(--mut);margin:14px 0 6px;font-weight:700}
+.pr{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid var(--line);font-size:14.5px}
+.pr:last-child{border-bottom:none}
+.pr i{font-style:normal;color:var(--sub);text-align:right}
+.pr .x{display:block;font-size:12px;color:var(--warnt);margin-top:2px}
+.note{font-size:14px;line-height:1.45;background:var(--bg);border-left:3px solid #e9c46a;padding:8px 10px;border-radius:0 8px 8px 0}
+.close{width:100%;margin-top:16px;font:inherit;font-weight:600;font-size:15px;padding:11px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.ft{font-size:11.5px;color:var(--mut);text-align:center;margin-top:18px}
+</style></head><body>
+<div class="hd"><small>Agenda de shows</small><h1>Viernes 4 y sábado 5 de diciembre</h1><p>Toca un evento para ver horas, gente, personajes y notas. Call = hora de llegar al sitio.</p></div>
+<div class="bar">
+<div class="tabs"><button data-t="vie" class="on">Viernes 4</button><button data-t="sab">Sábado 5</button><button data-t="pen">Notas</button></div>
+<select id="who"><option value="">Todos · o busca tu nombre</option></select>
+</div>
+<div class="wrap" id="list"></div>
+<div class="ft">Armada de los mensajes y audios del grupo · actualizada el 3 de diciembre</div>
+<div class="sheet-bg" id="bg"><div class="sheet" id="sheet"></div></div>
+<script>
+const EV = [{"d": "vie", "call": "7:00 am", "ent": "8:00 am", "fin": "11:00 am", "lugar": "Puesto de Bolsa RD", "show": "", "ppl": [["Misael", ""]], "nota": "Misael: trata de sacar el traje y tenerlo íntegro", "c": 7.0, "s": 8.0, "e": 11.0, "t": "Show"}, {"d": "vie", "call": "7:30 am", "ent": "8:30 am", "fin": "", "lugar": "Mayen", "show": "Cascanueces", "ppl": [["Daniel", ""], ["Marco", ""], ["Juan Carlos", "3 músicos"]], "nota": "Audio de la maestra: mañana no se van en su propio vehículo; prefiere que anden ya listos y, si hace falta, se cambian en el camino. Pidió que tomen en cuenta lo del punto de encuentro con parqueo, igual que los de Haina (esa parte del audio no se oye del todo clara)", "c": 7.5, "s": 8.5, "e": 9.5, "t": "Navidad"}, {"d": "vie", "call": "7:45 am", "ent": "8:45 am", "fin": "9:45 am", "lugar": "Carol Morgan", "show": "Evento de niños", "ppl": [["Juanjo", "galleta"], ["Rudy", "elfo"]], "nota": "Call 7:45, o 8:00 si son puntuales. Son niños: van de personajes de verdad, aunque animen, pero divertidos para niños. Va con otro Santa que no es Daniel; la maestra les pasa el contacto", "c": 7.75, "s": 8.75, "e": 9.75, "t": "Navidad"}, {"d": "vie", "call": "10:00 am", "ent": "11:00 am", "fin": "12:00 pm", "lugar": "Embassy Suites", "show": "Zancos de bienvenida", "ppl": [], "nota": "Falta asignar gente. Confirmar quién del grupo anda en zancos", "c": 10.0, "s": 11.0, "e": 12.0, "t": "Circo"}, {"d": "vie", "call": "10:30 am", "ent": "12:00 pm", "fin": "", "lugar": "Embassy Suites", "show": "Opening circo", "ppl": [["Juanjo", "payaso"], ["Sahira", "muñeca payasita, peluca"], ["María José", "payasita"], ["Rudy", "mimo"]], "nota": "Se tienen que maquillar. Sahira lleva peluca", "c": 10.5, "s": 12.0, "e": 13.0, "t": "Circo"}, {"d": "vie", "call": "2:00 pm", "ent": "3:00 pm", "fin": "", "lugar": "Holiday Inn", "show": "Flor de Pascua", "ppl": [["Lia", ""], ["Lissette", ""], ["Juan Pablo", ""]], "nota": "", "c": 14.0, "s": 15.0, "e": 16.0, "t": "Navidad"}, {"d": "vie", "call": "2:00 pm", "ent": "3:00 pm", "fin": "4:00 pm", "lugar": "Puesto de Bolsa", "show": "Aguinaldo · perico ripiao", "ppl": [], "nota": "Falta asignar gente", "c": 14.0, "s": 15.0, "e": 16.0, "t": "Perico"}, {"d": "vie", "call": "2:00 pm", "ent": "4:00 pm", "fin": "", "lugar": "LED · Dominican Fiesta", "show": "LED", "ppl": [["Misael", ""], ["Esleiter", ""], ["Aixel", ""], ["Samuel", ""], ["Juan Carlos", "2 músicos"]], "nota": "Audio de la maestra: Susana ya no va aquí, se va directo a Buche Perico, y entra Aixel en su lugar (ya confirmó). Misael sale de aquí y baja a Buche Perico en la Zona Colonial: si terminan a las 4:00 llegaría como a las 4:40-5:00. A la maestra no le gusta que se muevan en motor, pero no tiene a más nadie. Ella habla de una hora loca de las 2:00 pm; el mensaje dice entrada 4:00, confirmar. Juan Carlos pone 2 músicos", "c": 14.0, "s": 16.0, "e": 17.0, "t": "Hora loca"}, {"d": "vie", "call": "Salida 2:30 pm", "ent": "4:45 pm", "fin": "", "lugar": "Haina Puerto", "show": "Tema dominicano", "ppl": [["Will", "pelotero, camiseta y gorra RD"], ["Patricia", "marinera"], ["María del Riego", "dominicana, traje largo"], ["Marco", "dembow flow urbano"]], "nota": "Tienen transporte: salida 2:30, call allá 3:45. Audio de la maestra: hay que definirle el punto de encuentro para mandárselo al chofer, y debe tener parqueo para dejar los carros. Normalmente es en Lina, pero cree que mañana va a estar lleno; propone una universidad o la parte de atrás por la Casita del Estudiante (confirmar el sitio). El cliente avisa que el horario puede variar por premios y rifas. Will: avisar si tienes camiseta y gorra dominicana", "c": 14.5, "s": 16.75, "e": 17.75, "t": "Hora loca"}, {"d": "vie", "call": "4:00 pm", "ent": "5:00 pm", "fin": "", "lugar": "Embassy Suites", "show": "Hora loca circo", "ppl": [["Juanjo", "payaso"], ["Sahira", "carrusel"], ["María José", "payasita o muñeca"], ["Rudy", "payaso de aro"]], "nota": "Se tienen que maquillar. María José va de payasita o con el mismo vestuario de carrusel de Sahira si lo consiguen; si no, se queda de muñeca. Rudy tiene cambio de maquillaje (de mimo a payaso de aro)", "c": 16.0, "s": 17.0, "e": 18.0, "t": "Hora loca"}, {"d": "vie", "call": "4:00 pm", "ent": "5:00 pm", "fin": "7:00 pm", "lugar": "Cedimat", "show": "Navidad", "ppl": [["Daniel", "Santa"], ["Lia", "duenda"], ["Juan Pablo", "duende"]], "nota": "Termina 7:00 pm. Juan Pablo debe conseguir el vestuario de duende con Rudy. Importante: cuando usen las ropas no las dejen en las cajas, pónganlas en el baúl", "c": 16.0, "s": 17.0, "e": 19.0, "t": "Navidad"}, {"d": "vie", "call": "4:15 pm", "ent": "5:15 pm", "fin": "", "lugar": "Italia · Zona Colonial", "show": "Buche Perico", "ppl": [["Vallery", ""], ["Susana", ""], ["Karla", ""], ["Esleiter", ""], ["Misael", ""]], "nota": "Zapato de carácter negro, licra negra, dos trencitas (pedirle a la maestra la foto de referencia, ella dijo que se lo recuerden). Audio de la maestra: Susana viene directo, sin pasar por LED, porque los de Buche Perico son finos y exigentes (querían entrar con una canción de Italia). Karla y Vallery ya van a estar abajo en la Zona Colonial; Misael llega desde LED", "c": 16.25, "s": 17.25, "e": 18.25, "t": "Perico"}, {"d": "vie", "call": "5:00 pm", "ent": "", "fin": "", "lugar": "Catalonia", "show": "Hosted tropical", "ppl": [["Arianna", ""], ["Dara", ""]], "nota": "Deben maquillarse bien: buena base, buenas pestañas, medias de hoyito y cola larga. La maestra no quiere que se vean como niñas; la clienta (Sheila) es exigente", "c": 17.0, "s": 18.0, "e": 19.0, "t": "Hosted"}, {"d": "vie", "call": "5:00 pm", "ent": "6:00 pm", "fin": "8:00 pm", "lugar": "Club Sirio Libanés", "show": "Circo", "ppl": [], "nota": "Falta asignar gente. Es aparte del Santa trucho de Daniel", "c": 17.0, "s": 18.0, "e": 20.0, "t": "Circo"}, {"d": "vie", "call": "5:30 pm", "ent": "6:20 pm", "fin": "8:20 pm", "lugar": "Club Sirio Libanés", "show": "Circo · Santa trucho", "ppl": [["Daniel", "Santa"]], "nota": "Santa trucho sin músico. Ojo: Daniel también está en Cedimat hasta las 7:00 pm", "c": 17.5, "s": 18.333333333333332, "e": 20.333333333333332, "t": "Circo"}, {"d": "vie", "call": "", "ent": "9:00 pm", "fin": "", "lugar": "Catalonia", "show": "Urbano", "ppl": [["Daniel", ""], ["Misael", ""], ["Arianna", ""]], "nota": "Solo dice entrada 9:00. Se quedan en el mismo hotel para la hora loca tropical de las 11:00 en el salón Ibiza", "c": 21.0, "s": 21.0, "e": 22.0, "t": "Hora loca"}, {"d": "vie", "call": "9:00 pm", "ent": "10:00 pm", "fin": "", "lugar": "Club Sirio Libanés", "show": "Hora loca circo", "ppl": [["Sahira", ""], ["María José", ""], ["Juanjo", ""], ["Rudy", ""]], "nota": "Los mismos del Embassy porque tendrán la ropa", "c": 21.0, "s": 22.0, "e": 23.0, "t": "Hora loca"}, {"d": "vie", "call": "9:00 pm", "ent": "10:00 pm", "fin": "", "lugar": "JW Marriott", "show": "Navidad", "ppl": [["Patricia", "chica de Santa"], ["Lissette", "chica de Santa"], ["Lia", "duenda"], ["Juan Pablo", "duende"], ["María del Riego", "cascanueces"], ["Aixel", "cascanueces"]], "nota": "", "c": 21.0, "s": 22.0, "e": 23.0, "t": "Navidad"}, {"d": "vie", "call": "10:00 pm", "ent": "11:00 pm", "fin": "", "lugar": "Catalonia · salón Ibiza", "show": "Hora loca tropical", "ppl": [["Dara", ""], ["Misael", ""], ["Daniel", ""], ["Arianna", ""]], "nota": "Call 10:00 pm, salón Ibiza. Daniel, Misael y Arianna vienen del urbano en el mismo hotel", "c": 22.0, "s": 23.0, "e": 24.0, "t": "Hora loca"}, {"d": "vie", "call": "", "ent": "11:00 pm", "fin": "", "lugar": "Evento real", "show": "Cascanueces", "ppl": [["Angel", ""], ["Vallery", ""], ["Samuel", ""], ["Juan Carlos", "1 músico"]], "nota": "Solo dice entrada 11:00 pm. Juan Carlos pone 1 músico de cascanueces", "c": 23.0, "s": 23.0, "e": 24.0, "t": "Navidad"}, {"d": "vie", "call": "11:00 pm", "ent": "12:00 am", "fin": "", "lugar": "Boda", "show": "Pilotos de helicóptero FF. AA.", "ppl": [["Esleiter", ""], ["Sahira", ""], ["Patricia", ""], ["Will", ""]], "nota": "Audio de la maestra: el novio es piloto de helicóptero de la Fuerza Aérea y la hora loca es de pilotos. Las mujeres con cola alta, lentecitos de piloto, traje de piloto y botas negras si tienen (también mencionó unas botas más largas, esa parte no se oye clara). Llegan sin call porque vienen de otros eventos", "c": 23.0, "s": 24.0, "e": 25.0, "t": "Boda"}, {"d": "sab", "call": "9:00 am", "ent": "10:00 am", "fin": "11:00 am", "lugar": "Courtyard Máximo Gómez", "show": "Duende", "ppl": [["Lia", "duende"]], "nota": "Es el traje que Lia usa el sábado: sacarlo de la caja y ponerlo afuera para que no coja malos olores", "c": 9.0, "s": 10.0, "e": 11.0, "t": "Navidad"}, {"d": "sab", "call": "11:00 am", "ent": "12:00 pm", "fin": "", "lugar": "Courtyard Máximo Gómez", "show": "Flor de Pascua", "ppl": [["Juan Pablo", ""], ["Lissette", ""], ["Sahira", ""]], "nota": "", "c": 11.0, "s": 12.0, "e": 13.0, "t": "Navidad"}, {"d": "sab", "call": "", "ent": "2:45 pm", "fin": "", "lugar": "Catalonia", "show": "Por confirmar", "ppl": [["Misael", ""]], "nota": "Entrada 2:45 por confirmar. La maestra dijo que hay que ver este call con las bodas", "c": 14.75, "s": 14.75, "e": 15.75, "t": "Show"}, {"d": "sab", "call": "3:30 pm", "ent": "4:30 pm", "fin": "", "lugar": "Courtyard Máximo Gómez", "show": "Grinch", "ppl": [["Misael", "grinch"]], "nota": "Ojo: Misael tiene antes el Catalonia con entrada 2:45 (por confirmar)", "c": 15.5, "s": 16.5, "e": 17.5, "t": "Navidad"}, {"d": "sab", "call": "3:30 pm", "ent": "4:30 pm", "fin": "", "lugar": "Convento de los Dominicos", "show": "Caravana · perico ripiao", "ppl": [["Karla", ""], ["Will", ""]], "nota": "Caravana con perico ripiao, 1 pareja", "c": 15.5, "s": 16.5, "e": 17.5, "t": "Perico"}, {"d": "sab", "call": "4:00 pm", "ent": "5:00 pm", "fin": "", "lugar": "Casa España", "show": "Disco ball", "ppl": [["Angel", ""], ["Sahira", ""], ["Daniel", ""], ["Lia", ""]], "nota": "Vestuario disco ball plateado", "c": 16.0, "s": 17.0, "e": 18.0, "t": "Hora loca"}, {"d": "sab", "call": "5:00 pm", "ent": "6:00 pm", "fin": "", "lugar": "Lugomare", "show": "LED", "ppl": [["Rudy", ""], ["Esleiter", ""], ["Lia", ""]], "nota": "La maestra puso a la misma gente del LED de la noche (Evento real) porque usan ese vestuario", "c": 17.0, "s": 18.0, "e": 19.0, "t": "Hora loca"}, {"d": "sab", "call": "6:00 pm", "ent": "7:00 pm", "fin": "", "lugar": "Hotel Sheraton", "show": "Hosted · 2 duendes", "ppl": [["Susana", "duende"], ["Juan Pablo", "duende"]], "nota": "", "c": 18.0, "s": 19.0, "e": 20.0, "t": "Hosted"}, {"d": "sab", "call": "8:30 pm", "ent": "9:30 pm", "fin": "", "lugar": "Embajador", "show": "Boda alien", "ppl": [["Angel", ""], ["Sahira", "astronauta"], ["Misael", "espejo"]], "nota": "Misael de espejo y Sahira de astronauta. Falta asignar el enano alien. Ojo: Misael también está en el Sheraton a las 10:00 pm", "c": 20.5, "s": 21.5, "e": 22.5, "t": "Boda"}, {"d": "sab", "call": "9:00 pm", "ent": "10:00 pm", "fin": "", "lugar": "Hotel Sheraton", "show": "Hosted · Navidad", "ppl": [["Daniel", "Santa"], ["Juanjo", "galleta"], ["Misael", "grinch"], ["Vallery", "regalo"], ["Susana", "regalo"], ["Juan Pablo", "cascanueces"]], "nota": "", "c": 21.0, "s": 22.0, "e": 23.0, "t": "Hosted"}, {"d": "sab", "call": "10:00 pm", "ent": "11:00 pm", "fin": "", "lugar": "Evento real", "show": "LED", "ppl": [["Rudy", ""], ["Esleiter", ""], ["Lia", ""], ["Juan Carlos", "1 músico"]], "nota": "El mensaje dice call 10:00 y entrada 11 pm; se tomó como de noche", "c": 22.0, "s": 23.0, "e": 24.0, "t": "Hora loca"}, {"d": "sab", "call": "10:00 pm", "ent": "11:00 pm", "fin": "", "lugar": "Country Club", "show": "Boda", "ppl": [["Marco", "corazón"], ["Will", "tiburón"]], "nota": "El mensaje decía Viernes 05; se puso el sábado 5", "c": 22.0, "s": 23.0, "e": 24.0, "t": "Boda"}, {"d": "sab", "call": "Por confirmar", "ent": "", "fin": "", "lugar": "Embajador", "show": "Fiesta de Navidad", "ppl": [["Daniel", "Santa"], ["Juan Pablo", "duende"], ["Marco", "grinch"], ["Juanjo", "galleta"], ["María del Riego", "chica de Santa"], ["Lissette", ""]], "nota": "Call por confirmar", "c": null, "s": null, "e": null, "t": "Navidad"}];
+const TC = {"Hora loca":["#ede9fe","#5b21b6"],"Navidad":["#dcfce7","#166534"],"Circo":["#fef3c7","#92400e"],"Perico":["#ccfbf1","#115e59"],"Boda":["#fce7f3","#9d174d"],"Hosted":["#e0e7ff","#3730a3"],"Show":["#f1efe8","#444441"]};
+const DN = {vie:"Viernes 4",sab:"Sábado 5"};
+EV.forEach((e,i)=>e.i=i);
+function cruces(e,p){if(e.s==null)return[];return EV.filter(o=>o!==e&&o.d===e.d&&o.s!=null&&o.ppl.some(x=>x[0]===p)&&(()=>{const[a,b]=o.s<=e.s?[o,e]:[e,o];return b.s<a.e+0.5})());}
+function hasCruce(e){return e.ppl.some(p=>cruces(e,p[0]).length)}
+const people=[...new Set(EV.flatMap(e=>e.ppl.map(p=>p[0])))].sort((a,b)=>a.localeCompare(b));
+const sel=document.getElementById('who');people.forEach(p=>sel.add(new Option(p,p)));
+let tab='vie';
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))}
+function franja(e){if(e.s==null)return"Sin hora todavía";return e.s<12?"Mañana":e.s<19?"Tarde":"Noche"}
+function render(){const L=document.getElementById('list'),who=sel.value;
+document.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('on',b.dataset.t===tab));
+if(tab==='pen'){L.innerHTML=document.getElementById('pend').innerHTML;return}
+let evs=EV.filter(e=>e.d===tab&&(!who||e.ppl.some(p=>p[0]===who)));
+if(!evs.length){L.innerHTML='<div class="empty">'+esc(who)+' no tiene eventos el '+DN[tab].toLowerCase()+'.</div>';return}
+let h='',cur='';
+evs.forEach(e=>{const f=franja(e);if(f!==cur){h+='<div class="sec">'+f+'</div>';cur=f}
+const c=TC[e.t];const mine=who?e.ppl.find(p=>p[0]===who):null;
+const otros=who?e.ppl.filter(p=>p[0]!==who).map(p=>esc(p[0])).join(', '):'';
+const gente=e.ppl.length?(who?'Tú'+(mine[1]?' de '+esc(mine[1]):'')+(otros?' con '+otros:', vas solo'):e.ppl.map(p=>esc(p[0])).join(', ')):'<span class="na">Falta gente</span>';
+const warn=who?cruces(e,who).length:hasCruce(e);
+h+='<button class="ev" data-i="'+e.i+'"><div class="tm"><b>'+esc(e.ent||e.call)+'</b>'+(e.ent&&e.call?'<span>Call '+esc(e.call.replace('Salida ','sale '))+'</span>':'')+'</div><div class="bd"><div class="pl">'+esc(e.lugar)+'</div>'+(e.show?'<div class="sh">'+esc(e.show)+'</div>':'')+'<div class="pp">'+gente+'</div><span class="tg" style="background:'+c[0]+';color:'+c[1]+'">'+e.t+'</span>'+(warn?'<span class="w">Se cruza un horario</span>':'')+'</div></button>'});
+L.innerHTML=h;
+L.querySelectorAll('.ev').forEach(b=>b.onclick=()=>open_(EV[+b.dataset.i]))}
+function open_(e){const S=document.getElementById('sheet');
+let t='';[['Call',e.call],['Entrada',e.ent],['Termina',e.fin]].forEach(([k,v])=>{if(v)t+='<div><small>'+k+'</small><b>'+esc(v)+'</b></div>'});
+let g=e.ppl.length?e.ppl.map(p=>{const x=cruces(e,p[0]);return'<div class="pr"><span>'+esc(p[0])+(x.length?'<span class="x">También: '+x.map(o=>esc(o.lugar)+' '+esc(o.ent||o.call)).join(', ')+'</span>':'')+'</span><i>'+esc(p[1]||'')+'</i></div>'}).join(''):'<div class="pr"><span class="na">Falta gente</span></div>';
+S.innerHTML='<div class="grab"></div><small style="color:var(--mut);font-size:12px">'+DN[e.d]+' · '+e.t+'</small><h2>'+esc(e.lugar)+'</h2>'+(e.show?'<div class="s2">'+esc(e.show)+'</div>':'')+'<div class="times">'+t+'</div><div class="lbl">Quién va ('+e.ppl.length+')</div>'+g+(e.nota?'<div class="lbl">Notas</div><div class="note">'+esc(e.nota)+'</div>':'')+'<button class="close">Cerrar</button>';
+document.getElementById('bg').classList.add('on');S.scrollTop=0;S.querySelector('.close').onclick=close_}
+function close_(){document.getElementById('bg').classList.remove('on')}
+document.getElementById('bg').onclick=ev=>{if(ev.target.id==='bg')close_()};
+document.addEventListener('keydown',ev=>{if(ev.key==='Escape')close_()});
+document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{tab=b.dataset.t;render();window.scrollTo(0,0)});
+sel.onchange=render;render();
+</script>
+<template id="pend">
+<div class='box'><h3>Lo que pidió la maestra para todos</h3><ul>
+<li>El call es la hora de llegada pautada. Hay gente moviéndose de un sitio a otro, así que no hay tiempo libre como siempre: nada de llegar una hora antes a charlar y maquillarse con calma. Es llegar, cambiarse y ejecutar.</li>
+<li>Si alguien llega tarde no hay margen para mover gente, porque no hay más opciones.</li>
+<li>En las horas locas: moverse por todo el salón, no quedarse en un solo sitio, hablar con la gente y activarla. Aunque el vestuario sea incómodo (por ejemplo el disco ball), acercarse a los invitados.</li>
+<li>En diciembre la gente está tomada y en su ambiente navideño: hay que estar despiertos, activos y atentos todo el tiempo. Ese fin de semana todas las compañías están en la calle.</li>
+<li>A la maestra no le gusta que se muevan en motor entre eventos; solo se hará donde no hay otra opción (Misael de LED a Buche Perico).</li></ul></div>
+<div class='box'><h3>Faltan por gente</h3><ul>
+<li>Viernes 11:00 am · Embassy Suites, zancos de bienvenida</li>
+<li>Viernes 3:00 pm · Puesto de Bolsa, aguinaldo perico ripiao</li>
+<li>Viernes 6:00 pm · Club Sirio Libanés, circo</li>
+<li>Sábado 9:30 pm · Embajador, enano alien de la boda</li></ul></div>
+<div class='box'><h3>Horarios que se cruzan</h3><ul>
+<li>Daniel: Cedimat (5:00 a 7:00 pm) y Santa trucho del Sirio (entra 6:20 pm) el viernes</li>
+<li>Misael y Esleiter: LED (entra 4:00 pm) y Buche Perico (call 4:15) el viernes</li>
+<li>Misael: boda alien (9:30 pm) y Sheraton (10:00 pm) el sábado</li>
+<li>Lia: Casa España (5:00 a 6:00 pm) y Lugomare (call 5:00, entra 6:00) el sábado</li></ul></div>
+<div class='box'><h3>Por confirmar</h3><ul>
+<li>Hora de la Fiesta de Navidad en el Embajador (sábado)</li>
+<li>Hora de LED del viernes: el mensaje dice entrada 4:00, el audio habla de las 2:00</li>
+<li>Catalonia del sábado, entrada 2:45</li>
+<li>Punto de encuentro con parqueo para los que van a Haina</li>
+<li>Boda del Country Club: el mensaje decía "Viernes 05", aquí está el sábado 5</li></ul></div>
+</template>
+</body></html>
