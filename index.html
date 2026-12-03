@@ -56,10 +56,47 @@ select{width:100%;margin-top:8px;font:inherit;font-size:14px;padding:9px 10px;bo
 .note{font-size:14px;line-height:1.45;background:var(--bg);border-left:3px solid #e9c46a;padding:8px 10px;border-radius:0 8px 8px 0}
 .close{width:100%;margin-top:16px;font:inherit;font-weight:600;font-size:15px;padding:11px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
 .ft{font-size:11.5px;color:var(--mut);text-align:center;margin-top:18px}
+.tabs button{font-size:13.5px}
+.tlsw{display:flex;gap:6px;margin:12px 0 6px}
+.tlsw button{border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-size:13px;font-weight:600;padding:6px 14px;border-radius:20px;cursor:pointer}
+.tlsw button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.lgd{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:11.5px;color:var(--sub);margin:6px 2px 8px}
+.lgd i{width:10px;height:10px;border-radius:3px;display:inline-block;margin-right:5px;vertical-align:-1px}
+.lgd .st{background:repeating-linear-gradient(135deg,#cfd3dd 0 3px,#eef0f4 3px 6px)}
+.tl{overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;margin-left:calc(-1*max(16px,env(safe-area-inset-left,0px)));margin-right:calc(-1*max(16px,env(safe-area-inset-right,0px)));padding-bottom:10px;scrollbar-width:thin}
+.tlin{position:relative}
+.hr{position:absolute;top:0;bottom:0;border-left:1px dashed var(--line)}
+.hr span{position:absolute;top:3px;left:0;transform:translateX(-50%);font-size:11px;font-weight:700;color:var(--mut);white-space:nowrap;background:var(--bg);padding:0 3px}
+.tb{position:absolute;height:64px;border-radius:12px;overflow:hidden;text-align:left;border:none;padding:0;font:inherit;cursor:pointer;box-shadow:0 1px 2px rgba(0,0,0,.10);transition:transform .18s ease,opacity .2s,box-shadow .18s;animation:tbin .35s ease-out backwards}
+@keyframes tbin{from{opacity:0;transform:translateX(-10px)}}
+.tb:active{transform:scale(.96)}
+.tb .en{position:absolute;top:0;bottom:0;width:3px;opacity:.55}
+.tb .tx{position:relative;padding:7px 10px 0 11px}
+.tb .tx b{display:block;font-size:13px;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tb .tx .hh{display:inline;font-size:11.5px}
+.tb .tx span{display:block;font-size:11.5px;margin-top:1px;opacity:.85;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tb.dim{opacity:.2}
+.tb.me{box-shadow:0 0 0 2.5px var(--ink)}
+.tb.cx::after{content:"!";position:absolute;top:5px;right:6px;width:16px;height:16px;border-radius:50%;background:#dc2626;color:#fff;font-size:11px;font-weight:800;line-height:16px;text-align:center}
+.tb.sel{transform:scale(1.06);z-index:3;box-shadow:0 8px 22px rgba(0,0,0,.28)}
+.now{position:absolute;top:24px;bottom:0;width:2px;background:#ef4444;z-index:2;pointer-events:none}
+.now span{position:absolute;top:-21px;left:50%;transform:translateX(-50%);background:#ef4444;color:#fff;font-size:10px;font-weight:700;padding:2px 7px;border-radius:10px;white-space:nowrap}
+.hint{font-size:12px;color:var(--mut);margin:4px 2px 0;display:flex;justify-content:space-between}
+.nohr{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.nohr button{border:1px dashed var(--line);background:var(--card);color:var(--ink);font:inherit;font-size:12.5px;padding:7px 11px;border-radius:10px;cursor:pointer;text-align:left}
+.trk{margin:16px 0 6px}
+.tbar{display:flex;height:12px;border-radius:6px;overflow:hidden;transform-origin:left;animation:grow .55s cubic-bezier(.2,.8,.2,1)}
+@keyframes grow{from{transform:scaleX(0)}}
+.tbar i{display:block;height:100%}
+.tlab{position:relative;height:34px;margin-top:6px}
+.tlab div{position:absolute;top:0;font-size:12px;color:var(--sub);white-space:nowrap;line-height:1.25}
+.tlab div b{display:block;color:var(--ink);font-size:13px}
+.tlab .r{right:0;text-align:right}
+.sheet{border-top:6px solid transparent}
 </style></head><body>
-<div class="hd"><small>Agenda de shows</small><h1>Viernes 4 y sábado 5 de diciembre</h1><p>Toca un evento para ver horas, gente, personajes y notas. Call = hora de llegar al sitio.</p></div>
+<div class="hd"><small>Agenda de shows</small><h1>Viernes 4 y sábado 5 de diciembre</h1><p>Toca un evento para ver horas, gente, personajes y notas. Call = hora de llegar al sitio. En Timeline ves todo el día por horario.</p></div>
 <div class="bar">
-<div class="tabs"><button data-t="vie" class="on">Viernes 4</button><button data-t="sab">Sábado 5</button><button data-t="pen">Notas</button></div>
+<div class="tabs"><button data-t="vie" class="on">Viernes 4</button><button data-t="sab">Sábado 5</button><button data-t="tl">Timeline</button><button data-t="pen">Notas</button></div>
 <select id="who"><option value="">Todos · o busca tu nombre</option></select>
 </div>
 <div class="wrap" id="list"></div>
@@ -80,6 +117,7 @@ function franja(e){if(e.s==null)return"Sin hora todavía";return e.s<12?"Mañana
 function render(){const L=document.getElementById('list'),who=sel.value;
 document.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('on',b.dataset.t===tab));
 if(tab==='pen'){L.innerHTML=document.getElementById('pend').innerHTML;return}
+if(tab==='tl'){renderTL(L);return}
 let evs=EV.filter(e=>e.d===tab&&(!who||e.ppl.some(p=>p[0]===who)));
 if(!evs.length){L.innerHTML='<div class="empty">'+esc(who)+' no tiene eventos el '+DN[tab].toLowerCase()+'.</div>';return}
 let h='',cur='';
@@ -91,12 +129,42 @@ const warn=who?cruces(e,who).length:hasCruce(e);
 h+='<button class="ev" data-i="'+e.i+'"><div class="tm"><b>'+esc(e.ent||e.call)+'</b>'+(e.ent&&e.call?'<span>Call '+esc(e.call.replace('Salida ','sale '))+'</span>':'')+'</div><div class="bd"><div class="pl">'+esc(e.lugar)+'</div>'+(e.show?'<div class="sh">'+esc(e.show)+'</div>':'')+'<div class="pp">'+gente+'</div><span class="tg" style="background:'+c[0]+';color:'+c[1]+'">'+e.t+'</span>'+(warn?'<span class="w">Se cruza un horario</span>':'')+'</div></button>'});
 L.innerHTML=h;
 L.querySelectorAll('.ev').forEach(b=>b.onclick=()=>open_(EV[+b.dataset.i]))}
+
+let tlDay='vie',selBar=null;
+function hlab(h){h=((h%24)+24)%24;return(h%12||12)+(h<12?' am':' pm')}
+function clk(x){let h=Math.floor(x+1e-6),m=Math.round((x-h)*60);if(m===60){h++;m=0}h=h%24;return(h%12||12)+':'+String(m).padStart(2,'0')+(h<12?' am':' pm')}
+function nowH(day){const p=new Intl.DateTimeFormat('en-CA',{timeZone:'America/Santo_Domingo',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(new Date());const g=k=>p.find(x=>x.type===k).value;const d=g('year')+'-'+g('month')+'-'+g('day'),h=+g('hour')+(+g('minute'))/60;const base=day==='vie'?'2026-12-04':'2026-12-05',next=day==='vie'?'2026-12-05':'2026-12-06';return d===base?h:d===next?h+24:null}
+function renderTL(L){const who=sel.value,day=tlDay;
+const evs=EV.filter(e=>e.d===day&&e.s!=null).sort((a,b)=>a.c-b.c||a.s-b.s);
+const sinh=EV.filter(e=>e.d===day&&e.s==null);
+const h0=Math.floor(Math.min(...evs.map(e=>e.c))),h1=Math.ceil(Math.max(...evs.map(e=>e.e)));
+const HW=104,LH=72,PAD=28,TOP=30,lanes=[];
+evs.forEach(e=>{let l=lanes.findIndex(end=>end<=e.c+0.01);if(l<0){l=lanes.length;lanes.push(0)}lanes[l]=e.e;e._l=l});
+const W=(h1-h0)*HW+PAD*2,H=TOP+lanes.length*LH+4,x=v=>PAD+(v-h0)*HW;
+let g='';for(let h=h0;h<=h1;h++)g+='<div class="hr" style="left:'+x(h)+'px"><span>'+hlab(h)+'</span></div>';
+let b='';evs.forEach((e,k)=>{const c=TC[e.t],x0=x(e.c),w=Math.max(x(e.e)-x0,56),cw=x(e.s)-x0;
+const mine=!who||e.ppl.some(p=>p[0]===who),cx=who?(mine&&cruces(e,who).length):hasCruce(e);
+const ppl=e.ppl.length?e.ppl.length+(e.ppl.length===1?' persona':' personas'):'Falta gente';
+b+='<button class="tb'+(mine?'':' dim')+(who&&mine?' me':'')+(cx?' cx':'')+'" data-i="'+e.i+'" style="left:'+x0+'px;top:'+(TOP+e._l*LH)+'px;width:'+w+'px;color:'+c[1]+';background:linear-gradient(90deg,transparent 0 '+cw+'px,'+c[0]+' '+cw+'px),repeating-linear-gradient(135deg,'+c[0]+' 0 5px,'+c[0]+'80 5px 10px);animation-delay:'+(k*25)+'ms">'+(cw>0?'<i class="en" style="left:'+cw+'px;background:'+c[1]+'"></i>':'')+'<div class="tx"'+(cw>0&&w-cw>160?' style="padding-left:'+(cw+10)+'px"':'')+'><b>'+esc(e.lugar)+'</b>'+(e.show?'<span>'+esc(e.show)+'</span>':'')+'<span><b class="hh">'+esc(e.ent||e.call)+'</b> · '+ppl+'</span></div></button>'});
+const nh=nowH(day),now=nh!=null&&nh>=h0&&nh<=h1?'<div class="now" style="left:'+x(nh)+'px"><span>Ahora</span></div>':'';
+const lg=Object.keys(TC).filter(t=>evs.some(e=>e.t===t)).map(t=>'<span><i style="background:'+TC[t][1]+'"></i>'+t+'</span>').join('');
+L.innerHTML='<div class="tlsw"><button data-d="vie"'+(day==='vie'?' class="on"':'')+'>Viernes 4</button><button data-d="sab"'+(day==='sab'?' class="on"':'')+'>Sábado 5</button></div>'+
+'<div class="lgd">'+lg+'<span><i class="st"></i>Rayado = desde el call hasta entrar</span></div>'+
+'<div class="tl" id="tl"><div class="tlin" style="width:'+W+'px;height:'+H+'px">'+g+now+b+'</div></div>'+
+'<div class="hint"><span>Desliza para ver todo el día →</span><span>'+evs.length+' eventos</span></div>'+
+(sinh.length?'<div class="sec">Sin hora todavía</div><div class="nohr">'+sinh.map(e=>'<button data-i="'+e.i+'"><b>'+esc(e.lugar)+'</b> · '+esc(e.show)+'</button>').join('')+'</div>':'');
+L.querySelectorAll('.tlsw button').forEach(t=>t.onclick=()=>{tlDay=t.dataset.d;render()});
+L.querySelectorAll('.tb,.nohr button').forEach(t=>t.onclick=()=>{if(t.classList.contains('tb')){t.classList.add('sel');selBar=t}setTimeout(()=>open_(EV[+t.dataset.i]),120)});
+const S=document.getElementById('tl');let tx=0;
+if(who){const f=evs.find(e=>e.ppl.some(p=>p[0]===who));if(f)tx=x(f.c)-30}else if(now)tx=x(nh)-110;
+S.scrollLeft=Math.max(0,tx)}
 function open_(e){const S=document.getElementById('sheet');
 let t='';[['Call',e.call],['Entrada',e.ent],['Termina',e.fin]].forEach(([k,v])=>{if(v)t+='<div><small>'+k+'</small><b>'+esc(v)+'</b></div>'});
+let trk='';if(e.s!=null){const c=TC[e.t],tot=e.e-e.c,cp=tot>0?(e.s-e.c)/tot*100:0;trk='<div class="trk"><div class="tbar">'+(cp>0?'<i style="width:'+cp+'%;background:repeating-linear-gradient(135deg,'+c[0]+' 0 5px,'+c[1]+'55 5px 10px)"></i>':'')+'<i style="flex:1;background:'+c[1]+'"></i></div><div class="tlab">'+(cp>0?'<div style="left:0"><b>'+clk(e.c)+'</b>Call</div>':'')+(cp>18&&cp<70?'<div style="left:'+cp+'%;transform:translateX(-50%);text-align:center"><b>'+clk(e.s)+'</b>Entra</div>':(cp>0?'':'<div style="left:0"><b>'+clk(e.s)+'</b>Entra</div>'))+'<div class="r"><b>'+clk(e.e)+'</b>'+(e.fin?'Termina':'Termina aprox.')+'</div></div></div>'}
 let g=e.ppl.length?e.ppl.map(p=>{const x=cruces(e,p[0]);return'<div class="pr"><span>'+esc(p[0])+(x.length?'<span class="x">También: '+x.map(o=>esc(o.lugar)+' '+esc(o.ent||o.call)).join(', ')+'</span>':'')+'</span><i>'+esc(p[1]||'')+'</i></div>'}).join(''):'<div class="pr"><span class="na">Falta gente</span></div>';
-S.innerHTML='<div class="grab"></div><small style="color:var(--mut);font-size:12px">'+DN[e.d]+' · '+e.t+'</small><h2>'+esc(e.lugar)+'</h2>'+(e.show?'<div class="s2">'+esc(e.show)+'</div>':'')+'<div class="times">'+t+'</div><div class="lbl">Quién va ('+e.ppl.length+')</div>'+g+(e.nota?'<div class="lbl">Notas</div><div class="note">'+esc(e.nota)+'</div>':'')+'<button class="close">Cerrar</button>';
-document.getElementById('bg').classList.add('on');S.scrollTop=0;S.querySelector('.close').onclick=close_}
-function close_(){document.getElementById('bg').classList.remove('on')}
+S.innerHTML='<div class="grab"></div><small style="color:var(--mut);font-size:12px">'+DN[e.d]+' · '+e.t+'</small><h2>'+esc(e.lugar)+'</h2>'+(e.show?'<div class="s2">'+esc(e.show)+'</div>':'')+'<div class="times">'+t+'</div>'+trk+'<div class="lbl">Quién va ('+e.ppl.length+')</div>'+g+(e.nota?'<div class="lbl">Notas</div><div class="note">'+esc(e.nota)+'</div>':'')+'<button class="close">Cerrar</button>';
+S.style.borderTopColor=TC[e.t][1];document.getElementById('bg').classList.add('on');S.scrollTop=0;S.querySelector('.close').onclick=close_}
+function close_(){document.getElementById('bg').classList.remove('on');if(selBar){selBar.classList.remove('sel');selBar=null}}
 document.getElementById('bg').onclick=ev=>{if(ev.target.id==='bg')close_()};
 document.addEventListener('keydown',ev=>{if(ev.key==='Escape')close_()});
 document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{tab=b.dataset.t;render();window.scrollTo(0,0)});
